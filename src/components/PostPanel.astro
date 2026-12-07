@@ -1,0 +1,58 @@
+---
+interface Props {
+  title: string;
+  href?: string;
+  postedAt: string;
+  updatedAt?: string;
+  bullets?: { label: string; value: string }[];
+  leadText?: string;
+}
+
+const {
+  title,
+  href = '#',
+  postedAt,
+  updatedAt = postedAt,
+  leadText = '（ここに本文が入ります）',
+  bullets = [],
+} = Astro.props;
+---
+
+<div class="panel panel-default">
+  <div class="panel-heading post-heading">
+    <h3 class="panel-title">
+      <a href={href}>{title}</a>
+    </h3>
+    <small>投稿日時: {postedAt}</small>
+  </div>
+
+  <div class="panel-body blog-post">
+    <p>{leadText}</p>
+    {bullets.length > 0 && (
+      <ul>
+        {bullets.map((b) => (
+          <li>
+            {b.label}: {b.value}
+          </li>
+        ))}
+      </ul>
+    )}
+    <slot />
+  </div>
+
+  <div class="panel-footer post-footer">
+    <div class="row">
+      <div class="col-xs-7">
+        <small>最終更新日時: {updatedAt}</small>
+      </div>
+      <div class="col-xs-5 clearfix">
+        <div class="share-kit pull-right" aria-label="共有リンク">
+          <a href="#" class="share-btn share-btn-fb" title="Share" aria-label="Facebook">f</a>
+          <a href="#" class="share-btn share-btn-x" title="Share" aria-label="X">𝕏</a>
+          <a href="#" class="share-btn share-btn-hatena" title="Bookmark" aria-label="Hatena">B!</a>
+          <a href="#" class="share-btn share-btn-more" title="More" aria-label="More">+</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

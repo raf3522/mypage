@@ -1,0 +1,108 @@
+---
+export interface CategoryEntry {
+  category: string;
+  tooltip: string;
+  startTime?: string;
+  items?: {
+    badge?: string;
+    typeChar?: string;
+    dotClass?: string;
+    title: string;
+    href?: string;
+  }[];
+}
+
+interface Props {
+  entries?: CategoryEntry[];
+}
+
+const {
+  entries = [
+    {
+      category: 'CAT-A',
+      tooltip: 'カテゴリ A の説明',
+      startTime: '2026-12-12 21:00',
+      items: [
+        { typeChar: 'Ⓐ', dotClass: 'user-blue', title: 'カテゴリ A 次回項目タイトル', href: '#' },
+      ],
+    },
+    {
+      category: 'CAT-B',
+      tooltip: 'カテゴリ B の説明',
+    },
+    {
+      category: 'CAT-C',
+      tooltip: 'カテゴリ C の説明',
+      startTime: '2026-12-13 21:00',
+      items: [
+        { typeChar: 'Ⓐ', dotClass: 'user-red', title: 'カテゴリ C 次回項目タイトル', href: '#' },
+      ],
+    },
+    {
+      category: 'CAT-D',
+      tooltip: 'カテゴリ D の説明',
+    },
+    {
+      category: 'CAT-E',
+      tooltip: 'カテゴリ E の説明',
+      startTime: '2026-12-07 20:00',
+      items: [
+        { badge: '開催中', typeChar: 'Ⓐ', dotClass: '', title: 'カテゴリ E 開催中項目タイトル', href: '#' },
+      ],
+    },
+    {
+      category: 'CAT-F',
+      tooltip: 'カテゴリ F の説明',
+      startTime: '2026-12-08 16:00',
+      items: [
+        { typeChar: 'Ⓐ', dotClass: '', title: 'カテゴリ F 項目タイトル 01', href: '#' },
+        { typeChar: 'Ⓐ', dotClass: '', title: 'カテゴリ F 項目タイトル 02', href: '#' },
+      ],
+    },
+  ],
+} = Astro.props;
+---
+
+<div class="panel panel-default">
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover small td-middle th-middle th-center text-center mb-0">
+      <thead>
+        <tr class="active">
+          <th width="16%">カテゴリ</th>
+          <th width="26%">開始時刻</th>
+          <th>次の項目</th>
+        </tr>
+      </thead>
+      <tbody>
+        {entries.map((entry) => (
+          <tr>
+            <th>
+              {entry.category}
+              <span class="help-tip" title={entry.tooltip} aria-label={entry.tooltip}>?</span>
+            </th>
+            {entry.items && entry.items.length > 0 ? (
+              <>
+                <td>
+                  <a href="#">{entry.startTime}</a>
+                </td>
+                <td class="text-left">
+                  {entry.items.map((item, idx) => (
+                    <>
+                      {item.badge && <span class="label label-success">{item.badge}</span>}{' '}
+                      {item.typeChar && <span class="contest-type-icon">{item.typeChar}</span>}
+                      <span class={`contest-dot ${item.dotClass || ''}`}>◉</span>
+                      <a href={item.href || '#'}>{item.title}</a>
+                      {idx < entry.items!.length - 1 && <br />}
+                    </>
+                  ))}
+                </td>
+              </>
+            ) : (
+              <td colspan="2">未定</td>
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,88 @@
+---
+export interface RankingRow {
+  rank: number;
+  tag: string;
+  name: string;
+  colorClass: string;
+  score: string | number;
+  crown?: 'champion' | 'gold' | 'silver';
+}
+
+interface Props {
+  panelId: string;
+  heading: string;
+  updatedAt?: string;
+  scoreLabel?: string;
+  rows: RankingRow[];
+  links?: { label: string; href: string }[];
+}
+
+const {
+  panelId,
+  heading,
+  updatedAt = '2026-12-07 04:00:00',
+  scoreLabel = 'Score',
+  rows,
+  links = [
+    { label: 'すべて表示', href: '#' },
+    { label: 'アーカイブ', href: '#' },
+  ],
+} = Astro.props;
+---
+
+<div class="panel panel-primary">
+  <div class="panel-heading collapse-heading" data-collapse-target={panelId} role="button" tabindex="0" aria-expanded="true">
+    <h3 class="panel-title">{heading}</h3>
+    <svg class="collapse-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M4 10l4-4 4 4" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+  <div id={panelId} class="panel-body panel-collapse">
+    <div class="table-responsive">
+      <p class="pull-right table-note-updated">
+        最終更新日時: <a href="#">{updatedAt}</a>
+      </p>
+      <table class="table table-striped table-hover table-condensed">
+        <thead>
+          <tr>
+            <th width="8%"></th>
+            <th>名前</th>
+            <th width="20%">{scoreLabel}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr>
+              <td>{row.rank}</td>
+              <td>
+                <span class="rank-flag">{row.tag}</span>
+                {row.crown && (
+                  <svg
+                    class="rank-crown"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    fill={row.crown === 'champion' ? '#ff9800' : row.crown === 'gold' ? '#f5c518' : '#b0b8c1'}
+                  >
+                    <path d="M2 12.5h12v1.5H2v-1.5zm0-8l3.5 3.5L8 3l2.5 5L14 4.5 12.8 11H3.2L2 4.5z" />
+                  </svg>
+                )}
+                <a href="#" class="username">
+                  <span class={row.colorClass}>{row.name}</span>
+                </a>
+              </td>
+              <td>{row.score}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="btn-text-group">
+      {links.map((link, idx) => (
+        <>
+          <a href={link.href} class="btn-text">{link.label}</a>
+          {idx < links.length - 1 && <span class="divider"></span>}
+        </>
+      ))}
+    </p>
+  </div>
+</div>

@@ -1,7 +1,113 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ContestPanel from '../components/ContestPanel.astro';
+import RankingPanel from '../components/RankingPanel.astro';
+import BannerCarousel from '../components/BannerCarousel.astro';
+import CategorySummaryTable from '../components/CategorySummaryTable.astro';
+import NewsPanel from '../components/NewsPanel.astro';
+import PostPanel from '../components/PostPanel.astro';
+
+const rankingGroup1 = [
+  { rank: 1, tag: 'JP', name: 'sample_user_01', colorClass: 'user-red', score: 3600, crown: 'champion' as const },
+  { rank: 2, tag: 'JP', name: 'sample_user_02', colorClass: 'user-red', score: 3450, crown: 'gold' as const },
+  { rank: 3, tag: 'US', name: 'sample_user_03', colorClass: 'user-red', score: 3320, crown: 'gold' as const },
+  { rank: 4, tag: 'JP', name: 'sample_user_04', colorClass: 'user-orange', score: 2780, crown: 'gold' as const },
+  { rank: 5, tag: 'JP', name: 'sample_user_05', colorClass: 'user-orange', score: 2640, crown: 'gold' as const },
+  { rank: 6, tag: 'JP', name: 'sample_user_06', colorClass: 'user-yellow', score: 2350, crown: 'silver' as const },
+  { rank: 7, tag: 'JP', name: 'sample_user_07', colorClass: 'user-blue', score: 1920, crown: 'silver' as const },
+  { rank: 8, tag: 'JP', name: 'sample_user_08', colorClass: 'user-cyan', score: 1540 },
+  { rank: 9, tag: 'JP', name: 'sample_user_09', colorClass: 'user-green', score: 1120 },
+  { rank: 10, tag: 'JP', name: 'sample_user_10', colorClass: 'user-brown', score: 780 },
+];
+
+const rankingGroup2 = [
+  { rank: 1, tag: 'JP', name: 'sample_item_01', colorClass: 'user-red', score: 3280, crown: 'champion' as const },
+  { rank: 2, tag: 'JP', name: 'sample_item_02', colorClass: 'user-red', score: 3190, crown: 'gold' as const },
+  { rank: 3, tag: 'JP', name: 'sample_item_03', colorClass: 'user-orange', score: 2690, crown: 'gold' as const },
+  { rank: 4, tag: 'JP', name: 'sample_item_04', colorClass: 'user-yellow', score: 2150, crown: 'silver' as const },
+  { rank: 5, tag: 'JP', name: 'sample_item_05', colorClass: 'user-blue', score: 1760 },
+];
 ---
 
-<Layout title="らふのホームページ">
-	<h1>raf.</h1>
+<Layout title="らふのホームページ" activeTop="home" activeSub="home">
+  <div class="row">
+    <!-- Left Sidebar (col-sm-4) -->
+    <div class="col-sm-4">
+      <ContestPanel panelId="collapse-contest" heading="スケジュール / 一覧" />
+
+      <RankingPanel
+        panelId="collapse-ranking-1"
+        heading="ランキング: カテゴリ A"
+        updatedAt="2026-12-07 04:00:00"
+        scoreLabel="Score"
+        rows={rankingGroup1}
+        links={[
+          { label: 'すべて表示', href: '#' },
+          { label: '殿堂入り', href: '#' },
+          { label: '一覧', href: '#' },
+        ]}
+      />
+
+      <RankingPanel
+        panelId="collapse-ranking-2"
+        heading="ランキング: カテゴリ B"
+        updatedAt="2026-12-07 04:00:00"
+        scoreLabel="Score"
+        rows={rankingGroup2}
+        links={[
+          { label: 'すべて表示', href: '#' },
+          { label: '一覧', href: '#' },
+        ]}
+      />
+    </div>
+
+    <!-- Main Right Column (col-sm-8) -->
+    <div class="col-sm-8">
+      <BannerCarousel />
+
+      <hr />
+
+      <CategorySummaryTable />
+
+      <hr />
+
+      <NewsPanel />
+
+      <hr />
+
+      <PostPanel
+        title="記事タイトル 01"
+        postedAt="2026-12-07 19:00:00"
+        updatedAt="2026-12-07 19:00:00"
+        leadText="記事 01 の本文プレースホルダーです。"
+        bullets={[
+          { label: '項目 1', value: 'プレースホルダーテキスト' },
+          { label: '項目 2', value: 'YYYY-MM-DD HH:MM' },
+          { label: '項目 3', value: '詳細情報' },
+        ]}
+      />
+
+      <PostPanel
+        title="記事タイトル 02"
+        postedAt="2026-12-01 18:00:00"
+        updatedAt="2026-12-01 18:30:00"
+        leadText="記事 02 の本文プレースホルダーです。"
+        bullets={[
+          { label: '項目 1', value: 'プレースホルダーテキスト' },
+          { label: '項目 2', value: 'YYYY-MM-DD HH:MM' },
+        ]}
+      />
+
+      <PostPanel
+        title="記事タイトル 03"
+        postedAt="2026-11-24 12:00:00"
+        updatedAt="2026-11-24 12:00:00"
+        leadText="記事 03 の本文プレースホルダーです。"
+      />
+
+      <p class="text-center">
+        <a class="btn-text" href="#">記事アーカイブ</a>
+      </p>
+    </div>
+  </div>
 </Layout>

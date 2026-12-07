@@ -1,0 +1,194 @@
+---
+export interface ScheduleRow {
+  time: string;
+  typeChar?: string;
+  typeTitle?: string;
+  dotClass?: string;
+  title: string;
+  href?: string;
+}
+
+interface Props {
+  panelId?: string;
+  heading?: string;
+  ongoing?: ScheduleRow[];
+  permanentText?: string;
+  permanentLinkText?: string;
+  permanentHref?: string;
+  upcoming?: ScheduleRow[];
+  recent?: ScheduleRow[];
+  daily?: ScheduleRow[];
+}
+
+const {
+  panelId = 'collapse-contest',
+  heading = 'コンテスト',
+  ongoing = [
+    { time: '2026-12-07 20:00', typeChar: 'Ⓐ', typeTitle: 'Category A', dotClass: '', title: '開催中タイトル 01', href: '#' },
+  ],
+  permanentText = '常設コンテンツについては',
+  permanentLinkText = 'こちら',
+  permanentHref = '#',
+  upcoming = [
+    { time: '2026-12-12 21:00', typeChar: 'Ⓐ', typeTitle: 'Category A', dotClass: 'user-blue', title: '予定タイトル 01', href: '#' },
+    { time: '2026-12-13 21:00', typeChar: 'Ⓐ', typeTitle: 'Category A', dotClass: 'user-red', title: '予定タイトル 02', href: '#' },
+    { time: '2026-12-20 21:00', typeChar: 'Ⓐ', typeTitle: 'Category A', dotClass: 'user-blue', title: '予定タイトル 03（サブタイトル）', href: '#' },
+    { time: '2026-12-26 21:00', typeChar: 'Ⓐ', typeTitle: 'Category A', dotClass: 'user-blue', title: '予定タイトル 04', href: '#' },
+    { time: '2026-12-27 21:00', typeChar: 'Ⓐ', typeTitle: 'Category A', dotClass: 'user-red', title: '予定タイトル 05', href: '#' },
+  ],
+  recent = [
+    { time: '2026-12-05 21:00', typeChar: 'Ⓐ', typeTitle: 'Category A', dotClass: 'user-blue', title: '終了タイトル 01', href: '#' },
+    { time: '2026-11-29 19:00', typeChar: 'Ⓗ', typeTitle: 'Category H', dotClass: '', title: '終了タイトル 02', href: '#' },
+    { time: '2026-11-29 13:00', typeChar: 'Ⓐ', typeTitle: 'Category A', dotClass: '', title: '終了タイトル 03', href: '#' },
+    { time: '2026-11-28 21:00', typeChar: 'Ⓐ', typeTitle: 'Category A', dotClass: 'user-blue', title: '終了タイトル 04', href: '#' },
+    { time: '2026-11-22 21:00', typeChar: 'Ⓐ', typeTitle: 'Category A', dotClass: 'div1-target', title: '終了タイトル 05', href: '#' },
+  ],
+  daily = [
+    { time: '2026-12-07 20:00', typeChar: 'Ⓐ', typeTitle: 'Category A', dotClass: '', title: 'デイリー項目 01', href: '#' },
+    { time: '2026-12-08 16:00', typeChar: 'Ⓐ', typeTitle: 'Category A', dotClass: '', title: 'デイリー項目 02', href: '#' },
+    { time: '2026-12-08 18:00', typeChar: 'Ⓐ', typeTitle: 'Category A', dotClass: '', title: 'デイリー項目 03', href: '#' },
+  ],
+} = Astro.props;
+---
+
+<div class="panel panel-primary">
+  <div class="panel-heading collapse-heading" data-collapse-target={panelId} role="button" tabindex="0" aria-expanded="true">
+    <h3 class="panel-title">{heading}</h3>
+    <svg class="collapse-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M4 10l4-4 4 4" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+  <div id={panelId} class="panel-body panel-collapse">
+    <div id="contest-table-active">
+      <h4 class="mt-0">開催中の項目</h4>
+      <div class="table-responsive">
+        <table class="table table-striped table-hover table-condensed small mb-0">
+          <thead>
+            <tr>
+              <th width="36%">開始時刻</th>
+              <th>タイトル</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ongoing.map((row) => (
+              <tr>
+                <td><small><a href={row.href || '#'}>{row.time}</a></small></td>
+                <td>
+                  <small>
+                    {row.typeChar && <span class="contest-type-icon" title={row.typeTitle}>{row.typeChar}</span>}
+                    <span class={`contest-dot ${row.dotClass || ''}`}>◉</span>
+                    <a href={row.href || '#'}>{row.title}</a>
+                  </small>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <hr />
+
+    <div id="contest-table-permanent">
+      <h4>常設の項目</h4>
+      <p class="mb-0">{permanentText}<a href={permanentHref}>{permanentLinkText}</a></p>
+    </div>
+
+    <hr />
+
+    <div id="contest-table-upcoming">
+      <h4>予定された項目</h4>
+      <div class="table-responsive">
+        <table class="table table-striped table-hover table-condensed small mb-0">
+          <thead>
+            <tr>
+              <th width="36%">開始時刻</th>
+              <th>タイトル</th>
+            </tr>
+          </thead>
+          <tbody>
+            {upcoming.map((row) => (
+              <tr>
+                <td><small><a href={row.href || '#'}>{row.time}</a></small></td>
+                <td>
+                  <small>
+                    {row.typeChar && <span class="contest-type-icon" title={row.typeTitle}>{row.typeChar}</span>}
+                    <span class={`contest-dot ${row.dotClass || ''}`}>◉</span>
+                    <a href={row.href || '#'}>{row.title}</a>
+                  </small>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <hr />
+
+    <div id="contest-table-recent">
+      <h4>終了後の項目(最新 5 件)</h4>
+      <div class="table-responsive">
+        <table class="table table-striped table-hover table-condensed small mb-0">
+          <thead>
+            <tr>
+              <th width="36%">開始時刻</th>
+              <th>タイトル</th>
+            </tr>
+          </thead>
+          <tbody>
+            {recent.map((row) => (
+              <tr>
+                <td><small><a href={row.href || '#'}>{row.time}</a></small></td>
+                <td>
+                  <small>
+                    {row.typeChar && <span class="contest-type-icon" title={row.typeTitle}>{row.typeChar}</span>}
+                    <span class={`contest-dot ${row.dotClass || ''}`}>◉</span>
+                    <a href={row.href || '#'}>{row.title}</a>
+                  </small>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <hr />
+
+    <div id="contest-table-daily">
+      <h4>デイリー項目</h4>
+      <div class="table-responsive">
+        <table class="table table-striped table-hover table-condensed small mb-0">
+          <thead>
+            <tr>
+              <th width="36%">開始時刻</th>
+              <th>タイトル</th>
+            </tr>
+          </thead>
+          <tbody>
+            {daily.map((row) => (
+              <tr>
+                <td><small><a href={row.href || '#'}>{row.time}</a></small></td>
+                <td>
+                  <small>
+                    {row.typeChar && <span class="contest-type-icon" title={row.typeTitle}>{row.typeChar}</span>}
+                    <span class={`contest-dot ${row.dotClass || ''}`}>◉</span>
+                    <a href={row.href || '#'}>{row.title}</a>
+                  </small>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <br />
+    <p class="btn-text-group">
+      <a href="#" class="btn-text">詳細</a>
+      <span class="divider"></span>
+      <a href="#" class="btn-text">カレンダー</a>
+    </p>
+  </div>
+</div>
